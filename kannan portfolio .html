@@ -3,173 +3,221 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kannan M - Portfolio</title>
+    <meta name="theme-color" content="#0b1220">
+    <meta name="description" content="Kannan M — Computer Science student portfolio, skills, education, and contact information.">
+    <title>Kannan M | Computer Science Student</title>
     <style>
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background-color: #d6e4ff; /* Light Blue Background */
+        :root {
+            color-scheme: dark;
+            --page: #0b1220;
+            --surface: #111b2e;
+            --surface-light: #17243a;
+            --text: #f2f5fb;
+            --muted: #aab7ca;
+            --accent: #73e0c1;
+            --line: rgba(194, 211, 235, .14);
+            --max-width: 1080px;
         }
 
-        header {
-            background-color: #941919;
-            color: #fff;
-            padding: 1rem;
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 82px; }
+        body {
+            margin: 0;
+            background: var(--page);
+            color: var(--text);
+            font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+            line-height: 1.65;
+        }
+        a { color: inherit; }
+        a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+        .wrap { width: min(calc(100% - 40px), var(--max-width)); margin-inline: auto; }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            background: rgba(11, 18, 32, .9);
+            border-bottom: 1px solid var(--line);
+            backdrop-filter: blur(14px);
+        }
+        .nav-bar {
+            min-height: 68px;
             display: flex;
             align-items: center;
-            justify-content: flex-start;
+            justify-content: space-between;
+            gap: 24px;
         }
+        .brand { color: var(--text); text-decoration: none; font-weight: 750; letter-spacing: -.03em; }
+        .brand span { color: var(--accent); }
+        nav ul { display: flex; flex-wrap: wrap; gap: 22px; padding: 0; margin: 0; list-style: none; }
+        nav a { color: var(--muted); text-decoration: none; font-size: .9rem; transition: color .2s ease; }
+        nav a:hover { color: var(--accent); }
 
-        /* Profile Picture - Aligned Left Near Name */
-        .profile-picture {
-            width: 80px;
-            height: 80px;
-            border-radius: 50%;
-            object-fit: cover;
-            margin-right: 15px; /* Add some space between image and text */
-            border: 2px solid white;
-        }
+        .hero { padding: clamp(68px, 12vw, 128px) 0 82px; overflow: hidden; }
+        .hero-inner { display: grid; grid-template-columns: minmax(0, 1fr) 230px; gap: 48px; align-items: center; }
+        .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .16em; text-transform: uppercase; }
+        h1 { max-width: 760px; margin: 12px 0 16px; font-size: clamp(2.8rem, 7vw, 5.3rem); line-height: 1.03; letter-spacing: -.065em; }
+        h1 span { color: var(--accent); }
+        .hero-copy { max-width: 620px; color: var(--muted); font-size: clamp(1rem, 2vw, 1.15rem); }
+        .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+        .button { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 18px; border: 1px solid var(--line); border-radius: 999px; text-decoration: none; font-weight: 700; transition: transform .2s ease, background .2s ease, border-color .2s ease; }
+        .button:hover { transform: translateY(-2px); border-color: var(--accent); }
+        .button-primary { color: #07130f; background: var(--accent); border-color: var(--accent); }
+        .button-primary:hover { background: #9af0d8; }
+        .avatar-card { display: grid; place-items: center; width: 210px; aspect-ratio: 1; justify-self: end; border: 1px solid rgba(115, 224, 193, .35); border-radius: 32px; background: radial-gradient(circle at 30% 20%, #243c50, #132034 68%); box-shadow: 0 25px 80px rgba(0, 0, 0, .3); transform: rotate(3deg); }
+        .avatar { display: grid; place-items: center; width: 138px; aspect-ratio: 1; border: 1px solid rgba(255,255,255,.24); border-radius: 50%; color: var(--accent); background: #0d1828; font-size: 2.7rem; font-weight: 800; letter-spacing: -.08em; }
 
-        .header-content h1 {
-            font-size: 2rem;
-            margin: 0;
-        }
-    
-        nav{
-            background-color: #333;
-            text-align: center;
-            padding: 0.5rem 0;
-        }
+        main { padding-bottom: 44px; }
+        .section { padding: 34px 0; }
+        .section-heading { margin: 0 0 22px; font-size: clamp(1.6rem, 3vw, 2.1rem); letter-spacing: -.04em; }
+        .section-content { padding: clamp(24px, 5vw, 40px); border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(145deg, rgba(23,36,58,.96), rgba(17,27,46,.96)); }
+        .section-content p { max-width: 760px; margin: 0; color: var(--muted); }
+        .education-entry { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; align-items: baseline; }
+        .education-entry h3 { margin: 0; font-size: 1.1rem; }
+        .education-entry p { margin-top: 6px; }
+        .date { color: var(--accent); font-size: .92rem; font-weight: 700; white-space: nowrap; }
+        .skills-list { display: flex; flex-wrap: wrap; gap: 10px; padding: 0; margin: 0; list-style: none; }
+        .skills-list li { padding: 8px 14px; border: 1px solid var(--line); border-radius: 999px; color: #dce6f4; background: rgba(255,255,255,.035); }
+        .project-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; }
+        .project-card h3 { margin: 0 0 5px; }
+        .project-card p { margin: 0; }
+        .project-tag { color: var(--accent); font-size: .85rem; font-weight: 700; }
+        .contact-layout { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+        .contact-layout p { overflow-wrap: anywhere; }
+        .contact-layout a:not(.button) { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 4px; }
+        footer { padding: 24px 0 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .9rem; text-align: center; }
+        footer p { margin: 0; }
 
-        nav ul {
-            list-style: none;
-            padding: 0;
-            margin: 0;
+        @media (max-width: 680px) {
+            .wrap { width: min(calc(100% - 32px), var(--max-width)); }
+            .nav-bar { align-items: flex-start; flex-direction: column; gap: 8px; padding-block: 14px; }
+            nav { width: 100%; overflow-x: auto; }
+            nav ul { flex-wrap: nowrap; gap: 18px; width: max-content; }
+            nav a { white-space: nowrap; }
+            .hero { padding: 58px 0 48px; }
+            .hero-inner { grid-template-columns: 1fr; gap: 32px; }
+            .avatar-card { width: 132px; justify-self: start; border-radius: 24px; }
+            .avatar { width: 88px; font-size: 1.8rem; }
+            .section { padding: 24px 0; }
         }
-
-        nav ul li {
-            display: inline;
-            margin: 0 20px;
-        }
-
-        nav ul li a {
-            text-decoration: none;
-            color: #fff;
-            font-size: 1rem;
-        }
-
-        .section-content {
-            background-color: #fff;
-            padding: 2rem;
-            margin: 1rem auto;
-            border-radius: 10px;
-            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-            max-width: 800px;
-            text-align: justify;
-        }
-
-        .download-button {
-            background-color: #333;
-            color: #fff;
-            padding: 0.5rem 1rem;
-            text-decoration: none;
-            border-radius: 20px;
-            display: inline-block;
-            margin-top: 10px;
-        }
-
-        .download-button:hover {
-            background-color: #555;
-        }
-
-        footer {
-            text-align: center;
-            padding: 1rem;
-            background-color: #333;
-            color: #fff;
-            margin-top: 20px;
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; }
         }
     </style>
 </head>
 <body>
-
-    <header>
-        <!-- Profile picture inside header, left-aligned near name -->
-        <img src="Storage>Download>BOI" alt="Kannan M" class="profile-picture">
-        <div class="header-content">
-            <h1>Kannan M</h1>
-            <p>B.Sc. Computer Science</p>
+    <header class="site-header">
+        <div class="wrap nav-bar">
+            <a class="brand" href="#home" aria-label="Kannan M, home">Kannan<span>.</span></a>
+            <nav aria-label="Main navigation">
+                <ul>
+                    <li><a href="#about">About</a></li>
+                    <li><a href="#education">Education</a></li>
+                    <li><a href="#skills">Skills</a></li>
+                    <li><a href="#projects">Projects</a></li>
+                    <li><a href="#resume">Resume</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
         </div>
     </header>
 
-    <nav>
-        <ul>
-            <li><a href="#about">About</a></li>
-            <li><a href="#education">Education</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#projects">Projects</a></li>
-            <li><a href="#resume">Resume</a></li>
-            <li><a href="#contact">Contact</a></li>
-        </ul>
-    </nav>
+    <main id="home">
+        <section class="hero">
+            <div class="wrap hero-inner">
+                <div>
+                    <div class="eyebrow">Computer Science Student</div>
+                    <h1>Hello, I’m <span>Kannan M.</span></h1>
+                    <p class="hero-copy">I’m a computer science student who enjoys coding, exploring new technologies, and building projects that solve real-world problems.</p>
+                    <div class="hero-actions">
+                        <a class="button button-primary" href="#projects">Explore my work</a>
+                        <a class="button" href="#contact">Get in touch</a>
+                    </div>
+                </div>
+                <div class="avatar-card" aria-label="Kannan M initials">
+                    <div class="avatar" aria-hidden="true">KM</div>
+                </div>
+            </div>
+        </section>
 
-    <section id="about">
-        <div class="section-content">
-            <h2>About Me</h2>
-            <p>I'm a passionate <b>Computer Science</b> student who loves coding and technology. I enjoy learning new programming concepts and developing projects that solve real-world problems.</p>
-        </div>
-    </section>
+        <section class="section" id="about">
+            <div class="wrap">
+                <div class="section-content">
+                    <h2 class="section-heading">About me</h2>
+                    <p>I’m a passionate Computer Science student who loves coding and technology. I enjoy learning new programming concepts and developing projects that solve real-world problems.</p>
+                </div>
+            </div>
+        </section>
 
-    <section id="education">
-        <div class="section-content">
-            <h2>Education</h2>
-            <p><b>University of Madras</b> - B.Sc. Computer Science (2023-2026)</p>
-        </div>
-    </section>
+        <section class="section" id="education">
+            <div class="wrap">
+                <div class="section-content">
+                    <h2 class="section-heading">Education</h2>
+                    <div class="education-entry">
+                        <div>
+                            <h3>University of Madras</h3>
+                            <p>B.Sc. Computer Science</p>
+                        </div>
+                        <span class="date">2023–2026</span>
+                    </div>
+                </div>
+            </div>
+        </section>
 
-    <section id="skills">
-        <div class="section-content">
-            <h2>Skills</h2>
-            <ul>
-                <li>HTML</li>
-                <li>CSS</li>
-                <li>Python</li>
-                <li>Java</li>
-                <li>MS Word</li>
-                <li>MS Excel</li>
-                <li>PowerPoint</li>
-            </ul>
-        </div>
-    </section>
+        <section class="section" id="skills">
+            <div class="wrap">
+                <div class="section-content">
+                    <h2 class="section-heading">Skills</h2>
+                    <ul class="skills-list">
+                        <li>HTML</li><li>CSS</li><li>Python</li><li>Java</li>
+                        <li>MS Word</li><li>MS Excel</li><li>PowerPoint</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
 
-    <section id="projects">
-        <div class="section-content">
-            <h2>Projects</h2>
-            <ul>
-                <li><a href="#">Digital Portfolio Website</a></li>
-            </ul>
-        </div>
-    </section>
+        <section class="section" id="projects">
+            <div class="wrap">
+                <div class="section-content">
+                    <h2 class="section-heading">Projects</h2>
+                    <article class="project-card">
+                        <div>
+                            <h3>Digital Portfolio Website</h3>
+                            <p>A personal website introducing my education, skills, and work.</p>
+                        </div>
+                        <span class="project-tag">HTML · CSS</span>
+                    </article>
+                </div>
+            </div>
+        </section>
 
-    <section id="resume">
-        <div class="section-content" style="text-align: center;">
-            <h2>Resume</h2>
-            <!-- Corrected Resume Download Button -->
-            <a href="https://docs.google.com/document/d/1eUz6A-ImFaRd4YoqnpbTdtGimDX2OUATfbmG1WlirGk/edit?usp=drivesdk" class="download-button">Download CV</a>
-        </div>
-    </section>
+        <section class="section" id="resume">
+            <div class="wrap">
+                <div class="section-content project-card">
+                    <div>
+                        <h2 class="section-heading">Resume</h2>
+                        <p>View or download my CV.</p>
+                    </div>
+                    <a class="button button-primary" href="https://docs.google.com/document/d/1eUz6A-ImFaRd4YoqnpbTdtGimDX2OUATfbmG1WlirGk/export?format=pdf" target="_blank" rel="noopener noreferrer">Download CV <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+        </section>
 
-    <section id="contact">
-        <div class="section-content">
-            <h2>Contact Me</h2>
-            <p>Email: <a href="mailto:cs23011110580lngovermentcollege.com">cs2301111058024lngovermentcollege.com</a></p>
-        </div>
-    </section>
+        <section class="section" id="contact">
+            <div class="wrap">
+                <div class="section-content contact-layout">
+                    <div>
+                        <h2 class="section-heading">Let’s connect</h2>
+                        <p>Email me at <a href="mailto:cs23011110580@lngovermentcollege.com">cs23011110580@lngovermentcollege.com</a></p>
+                    </div>
+                    <a class="button" href="mailto:cs23011110580@lngovermentcollege.com">Send an email</a>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer>
-        <p>&copy; 2025 Kannan M. All Rights Reserved.</p>
+        <div class="wrap"><p>© 2025 Kannan M. All rights reserved.</p></div>
     </footer>
-
 </body>
 </html>
